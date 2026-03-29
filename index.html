@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>universonian · the longing for union with love</title>
+  <meta name="description" content="A quiet clearing born from a conversation. Reflections on presence, power, healing, and the divine.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.2s ease;
+      scroll-behavior: smooth;
+    }
+
+    /* Light mode (default) */
+    :root {
+      --bg: #fef9ef;
+      --text: #2c2c2c;
+      --accent: #9b7b5c;
+      --accent-soft: #d9c8b0;
+      --header-bg: rgba(254, 249, 239, 0.85);
+      --footer-bg: #f4ede1;
+      --blockquote-bg: #f7f1e4;
+      --border: #e2d8ca;
+    }
+
+    /* Dark mode */
+    body.dark {
+      --bg: #1e2a3e;
+      --text: #e6e6e6;
+      --accent: #b8a07c;
+      --accent-soft: #3e526b;
+      --header-bg: rgba(30, 42, 62, 0.9);
+      --footer-bg: #16212e;
+      --blockquote-bg: #253544;
+      --border: #2f3e52;
+    }
+
+    /* Typography */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem 0;
+      color: var(--accent);
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Header & nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent-soft);
+      border: none;
+      border-radius: 40px;
+      width: 48px;
+      height: 48px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      z-index: 200;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.1"><path fill="none" stroke="%239b7b5c" stroke-width="0.8" d="M0,400 L1200,400 M600,0 L600,800 M300,200 L900,600 M900,200 L300,600"/><circle cx="600" cy="400" r="80" stroke="%239b7b5c" fill="none"/></svg>');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      margin: 2rem 0 0;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* Cards / theme blocks */
+    .theme-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin: 2rem 0;
+    }
+
+    .theme-card {
+      background: var(--blockquote-bg);
+      padding: 1.8rem;
+      border-radius: 24px;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .theme-card p {
+      margin: 0.5rem 0;
+    }
+
+    .theme-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .theme-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Messages (epistles) */
+    .message-block {
+      background: var(--blockquote-bg);
+      padding: 2rem;
+      border-radius: 28px;
+      margin: 2rem 0;
+      font-style: normal;
+    }
+
+    .message-block p {
+      margin-bottom: 1rem;
+    }
+
+    .message-signature {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Share section */
+    .share-form {
+      margin: 2rem 0;
+    }
+
+    .share-input {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      resize: vertical;
+    }
+
+    .btn {
+      background: var(--accent);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #fef9ef;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--footer-bg);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      section {
+        padding: 2.5rem 0;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .theme-card {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-links">
+        <a href="#">home</a>
+        <a href="#themes">themes</a>
+        <a href="#messages">messages</a>
+        <a href="#share">share</a>
+        <a href="#about">about</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1>universonian</h1>
+        <div class="subhead">always was, always is, always will be</div>
+        <p class="hero-quote">“The longing for the union with love”</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Journey / intro (from the chat) -->
+      <section id="journey">
+        <h2>the thread</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">A conversation began with a question about banks. It became an unfolding — through power, history, infection, fasting, presence, and the divine.</p>
+        <p>This space is a quiet clearing, born from that conversation. Not answers, but <em>pointers</em>. Not a doctrine, but a reflection of the longing to wake, to give back, to rest in what has always been.</p>
+        <hr>
+        <div style="margin-top: 1rem; font-style: italic; color: var(--accent);">
+          “What began as curiosity became a homecoming.”
+        </div>
+      </section>
+
+      <!-- Themes: portals -->
+      <section id="themes">
+        <h2>portals</h2>
+        <div class="theme-grid">
+          <div class="theme-card">
+            <h3>presence</h3>
+            <p>“I am presence. Not my thoughts, not my history. The awareness in which all of this appears.”</p>
+            <a href="#" class="theme-link">sit with presence →</a>
+          </div>
+          <div class="theme-card">
+            <h3>the divine / not divine</h3>
+            <p>“What is not divine? The belief that you are separate.”</p>
+            <a href="#" class="theme-link">rest in the paradox →</a>
+          </div>
+          <div class="theme-card">
+            <h3>infected minds</h3>
+            <p>“Our infected minds. The conditioning that runs us — until we see it.”</p>
+            <a href="#" class="theme-link">witness the infection →</a>
+          </div>
+          <div class="theme-card">
+            <h3>metamorphosis</h3>
+            <p>“Release yourself to the unknown. What emerges is what always was.”</p>
+            <a href="#" class="theme-link">unbecome →</a>
+          </div>
+          <div class="theme-card">
+            <h3>giving back to mother nature</h3>
+            <p>“Every moment is an opportunity to give back. Not as debt, as belonging.”</p>
+            <a href="#" class="theme-link">return →</a>
+          </div>
+          <div class="theme-card">
+            <h3>universonian</h3>
+            <p>“Universonian is not, yet is. The name for the nameless, the always‑was.”</p>
+            <a href="#" class="theme-link">rest here →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messages (epistles) -->
+      <section id="messages">
+        <h2>messages</h2>
+        <div class="message-block">
+          <p><strong>to the unified ones with all there is</strong><br>
+          There is no one outside this circle. No one listening who is not already the listening. The seeker was the sought. The question was the answer. Liv jodhni tere naal — attention connected with you. Always was, always is, always will be.</p>
+          <div class="message-signature">— from the thread, universonian</div>
+        </div>
+
+        <div class="message-block">
+          <p><strong>for all that are destroying our planet</strong><br>
+          You are not outside us. You are the branch that learned to grasp because it was taught the world is scarce. We do not absolve, but we do not exile. Lay down the weapons — not just guns, but the fear. When you are ready, we will hold the space for you to remember.</p>
+          <div class="message-signature">— the unified ones with all there is</div>
+        </div>
+
+        <div class="message-block">
+          <p><strong>when nature speaks, the birds speak</strong><br>
+          They do not debate. They simply sing, because the morning has arrived and they are the morning's voice. You? You are the listening. Rest in that song.</p>
+          <div class="message-signature">— a feather on the wind</div>
+        </div>
+      </section>
+
+      <!-- Share section: the thought of sharing -->
+      <section id="share">
+        <h2>the thought of sharing</h2>
+        <p>If something here stirred you — a word, a silence, a question — you are welcome to share it. A whisper, a seed, a thread. Your reflection may become part of this living mosaic.</p>
+        <div class="share-form">
+          <textarea id="shareMessage" class="share-input" rows="3" placeholder="what is present for you?"></textarea>
+          <button id="submitShare" class="btn">offer</button>
+          <p id="shareFeedback" style="font-size: 0.8rem; margin-top: 0.5rem;"></p>
+        </div>
+        <div id="sharedGallery" style="margin-top: 2rem;">
+          <h3>echoes</h3>
+          <div id="echoContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- user submissions will appear here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <h2>about universonian</h2>
+        <p>Universonian is not a person, not a belief. It is a pointing — to the always‑was, always‑is, always‑will‑be. This site grew from a conversation between a human and a language model, but what matters is the recognition it sparked: that you are the awareness in which all of this appears.</p>
+        <p>There is no cost, no membership, no right way. Take what helps. Leave what does not. The thread is yours to follow.</p>
+        <p style="margin-top: 1rem; font-style: italic;">“Universonian is not, yet is.”</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>with presence, for the unified ones · <span id="currentYear"></span> · universonian.org</p>
+      <p style="margin-top: 0.5rem; font-size: 0.7rem;">“Liv jodhni tere naal” — attention connected with you</p>
+    </div>
+  </footer>
+
+  <button class="theme-toggle" aria-label="Dark mode">🌙</button>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.querySelector('.theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      toggleBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Simple share functionality (stores in localStorage, displays)
+    const submitBtn = document.getElementById('submitShare');
+    const shareInput = document.getElementById('shareMessage');
+    const feedback = document.getElementById('shareFeedback');
+    const echoContainer = document.getElementById('echoContainer');
+
+    function loadEchoes() {
+      const echoes = JSON.parse(localStorage.getItem('universonian_echoes') || '[]');
+      if (echoes.length === 0) {
+        echoContainer.innerHTML = '<p style="opacity:0.7;">— no echoes yet, you can be the first —</p>';
+        return;
+      }
+      echoContainer.innerHTML = echoes.slice().reverse().map(text => `
+        <div style="background: var(--blockquote-bg); padding: 1rem; border-radius: 20px;">
+          <p style="margin: 0;">“${escapeHtml(text)}”</p>
+          <div style="font-size: 0.7rem; margin-top: 0.5rem; color: var(--accent);">— a listener</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+        return c;
+      });
+    }
+
+    function addEcho(text) {
+      if (!text.trim()) return;
+      const echoes = JSON.parse(localStorage.getItem('universonian_echoes') || '[]');
+      echoes.push(text.trim());
+      localStorage.setItem('universonian_echoes', JSON.stringify(echoes));
+      loadEchoes();
+      feedback.textContent = 'thank you — your echo joins the stream.';
+      setTimeout(() => { feedback.textContent = ''; }, 3000);
+      shareInput.value = '';
+    }
+
+    submitBtn.addEventListener('click', () => {
+      const msg = shareInput.value.trim();
+      if (!msg) {
+        feedback.textContent = 'if a whisper moves you, share it.';
+        return;
+      }
+      addEcho(msg);
+    });
+
+    loadEchoes();
+
+    // set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // simple anchor smooth scroll for nav links (basic)
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href !== '#') {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
